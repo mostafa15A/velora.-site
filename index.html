@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Velora Candle 🕯</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --cream:#f5f0e8;--warm:#faf8f4;--brown:#2c1a0e;--gold:#c9a96e;
+  --gold2:#e8d5a3;--amber:#8b5a2b;--smoke:#9e9589;--char:#3d3530;
+  --red:#8b1a1a;--green:#2e6b2e;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--warm);color:var(--brown);overflow-x:hidden;}
+
+/* ── PAGE TOGGLE ── */
+#storePage{display:block;}
+#adminPage{display:none !important;}
+body.admin-mode #storePage{display:none !important;}
+body.admin-mode #adminPage{display:block !important;}
+
+/* ══════════════════════════════
+   STORE STYLES
+══════════════════════════════ */
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  padding:1.2rem 3rem;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(250,248,244,.93);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(201,169,110,.18);
+}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;
+  letter-spacing:.12em;color:var(--brown);text-decoration:none;}
+.nav-logo em{color:var(--gold);font-style:italic;}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-insta{
+  display:flex;align-items:center;gap:.4rem;padding:.4rem 1rem;
+  border:1px solid var(--gold);border-radius:2rem;color:var(--gold);
+  text-decoration:none;font-size:.78rem;letter-spacing:.08em;transition:all .3s;
+}
+.nav-insta:hover{background:var(--gold);color:white;}
+.btn-admin-toggle{
+  padding:.4rem 1rem;border-radius:2rem;border:1px solid var(--smoke);
+  background:transparent;color:var(--smoke);font-family:'Cairo',sans-serif;
+  font-size:.72rem;cursor:pointer;letter-spacing:.08em;transition:all .3s;
+}
+.btn-admin-toggle:hover{border-color:var(--brown);color:var(--brown);}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;padding:8rem 2rem 4rem;
+  background:radial-gradient(ellipse 80% 60% at 50% 30%,#f0e6d0,var(--warm));
+  position:relative;overflow:hidden;
+}
+.hero-eye{font-size:.7rem;letter-spacing:.38em;color:var(--gold);margin-bottom:1.4rem;
+  opacity:0;animation:fadeUp .8s .3s forwards;}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,9vw,7rem);
+  font-weight:300;line-height:1.05;color:var(--brown);margin-bottom:1.4rem;
+  opacity:0;animation:fadeUp .9s .5s forwards;
+}
+.hero-h1 em{color:var(--gold);font-style:italic;}
+.hero-sub{font-size:.95rem;color:var(--smoke);max-width:400px;line-height:1.9;
+  margin-bottom:2.5rem;opacity:0;animation:fadeUp .9s .7s forwards;}
+.btn-cta{
+  padding:.9rem 2.8rem;background:var(--brown);color:var(--cream);
+  border:none;border-radius:2rem;font-family:'Cairo',sans-serif;font-size:.85rem;
+  letter-spacing:.14em;cursor:pointer;text-decoration:none;display:inline-block;
+  transition:all .3s;opacity:0;animation:fadeUp .9s .9s forwards;
+}
+.btn-cta:hover{background:var(--gold);transform:translateY(-2px);}
+
+/* PRODUCTS SECTION */
+#products{padding:6rem 3rem;background:var(--cream);}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:300;text-align:center;color:var(--brown);margin-bottom:.4rem;
+}
+.sec-title em{color:var(--gold);font-style:italic;}
+.divider{width:55px;height:1px;background:var(--gold);margin:.9rem auto 2rem;}
+.sec-sub{text-align:center;color:var(--smoke);font-size:.85rem;margin-bottom:3rem;letter-spacing:.08em;}
+
+.prod-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:1.8rem;max-width:1150px;margin:0 auto;
+}
+.prod-card{
+  background:var(--warm);border-radius:1rem;overflow:hidden;
+  transition:transform .4s,box-shadow .4s;
+}
+.prod-card:hover{transform:translateY(-7px);box-shadow:0 20px 55px rgba(44,26,14,.12);}
+.prod-img{
+  width:100%;aspect-ratio:4/5;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;gap:.6rem;position:relative;
+  overflow:hidden;
+}
+.prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.prod-card:hover .prod-img img{transform:scale(1.06);}
+.prod-img-placeholder{
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:.5rem;width:100%;height:100%;
+}
+.prod-badge{
+  position:absolute;top:.9rem;right:.9rem;background:var(--gold);color:white;
+  font-size:.62rem;padding:.25rem .65rem;border-radius:2rem;letter-spacing:.1em;
+}
+.prod-body{padding:1.3rem;}
+.prod-scent{font-size:.7rem;color:var(--gold);letter-spacing:.15em;margin-bottom:.25rem;}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;margin-bottom:.4rem;}
+.prod-desc{font-size:.8rem;color:var(--smoke);line-height:1.75;}
+.prod-foot{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.3rem 1.3rem;}
+.prod-price{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;color:var(--amber);}
+.prod-price small{font-size:.72rem;color:var(--smoke);}
+.btn-order{
+  padding:.55rem 1.3rem;background:var(--brown);color:var(--cream);
+  border:none;border-radius:2rem;font-family:'Cairo',sans-serif;
+  font-size:.78rem;cursor:pointer;transition:all .3s;
+}
+.btn-order:hover{background:var(--gold);}
+
+.empty-state{
+  grid-column:1/-1;text-align:center;padding:4rem;color:var(--smoke);
+}
+.empty-state .big{font-size:3rem;margin-bottom:1rem;}
+.empty-state p{font-size:.9rem;line-height:1.8;}
+
+/* INSTA SECTION */
+#instagram{padding:5rem 3rem;text-align:center;background:var(--warm);}
+.insta-card{
+  max-width:480px;margin:0 auto;border:1.5px solid rgba(201,169,110,.25);
+  border-radius:1.5rem;padding:3rem 2rem;background:var(--cream);
+}
+.insta-icon-big{font-size:2.4rem;margin-bottom:1rem;}
+.insta-handle{font-family:'Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:.4rem;}
+.insta-p{color:var(--smoke);font-size:.85rem;margin-bottom:1.4rem;line-height:1.8;}
+.btn-insta{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;
+  background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);
+  color:white;border-radius:2rem;text-decoration:none;font-size:.82rem;
+  letter-spacing:.1em;transition:opacity .3s,transform .3s;
+}
+.btn-insta:hover{opacity:.85;transform:translateY(-2px);}
+
+footer{
+  padding:2rem;text-align:center;background:var(--brown);
+  color:rgba(245,240,232,.4);font-size:.76rem;letter-spacing:.08em;
+}
+footer em{color:var(--gold);}
+
+/* ORDER MODAL */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(44,26,14,.6);backdrop-filter:blur(6px);
+  z-index:200;align-items:center;justify-content:center;
+}
+.overlay.on{display:flex;}
+.modal{
+  background:var(--warm);border-radius:1.2rem;padding:2.5rem;
+  max-width:420px;width:92%;position:relative;animation:slideUp .35s ease;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.modal-x{
+  position:absolute;top:1rem;left:1rem;background:none;border:none;
+  font-size:1.3rem;cursor:pointer;color:var(--smoke);line-height:1;
+}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.55rem;margin-bottom:.3rem;}
+.modal-prod{color:var(--gold);font-size:.82rem;margin-bottom:1.4rem;}
+.fg{margin-bottom:1.1rem;}
+.fg label{display:block;font-size:.76rem;color:var(--smoke);margin-bottom:.35rem;letter-spacing:.06em;}
+.fg input,.fg textarea{
+  width:100%;padding:.7rem 1rem;border:1.5px solid rgba(201,169,110,.3);
+  border-radius:.6rem;font-family:'Cairo',sans-serif;font-size:.88rem;
+  background:var(--cream);color:var(--brown);outline:none;transition:border-color .3s;resize:none;
+}
+.fg input:focus,.fg textarea:focus{border-color:var(--gold);}
+.btn-submit{
+  width:100%;padding:.95rem;background:var(--brown);color:var(--cream);
+  border:none;border-radius:2rem;font-family:'Cairo',sans-serif;
+  font-size:.88rem;cursor:pointer;transition:background .3s;margin-top:.4rem;
+}
+.btn-submit:hover{background:var(--gold);}
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:2rem;left:50%;
+  transform:translateX(-50%) translateY(90px);
+  background:var(--brown);color:var(--cream);
+  padding:.85rem 1.8rem;border-radius:2rem;font-size:.85rem;
+  z-index:300;letter-spacing:.06em;transition:transform .45s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 10px 35px rgba(44,26,14,.25);
+}
+#toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ══════════════════════════════
+   ADMIN STYLES
+══════════════════════════════ */
+.admin-header{
+  background:var(--brown);padding:1.2rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 4px 20px rgba(0,0,0,.25);
+}
+.admin-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--cream);letter-spacing:.12em;}
+.admin-logo em{color:var(--gold);}
+.admin-badge-lbl{
+  background:var(--gold);color:var(--brown);font-size:.68rem;
+  padding:.25rem .75rem;border-radius:2rem;font-weight:600;letter-spacing:.1em;
+}
+.admin-wrap{max-width:1050px;margin:0 auto;padding:2.5rem 1.5rem;}
+
+.a-stats{display:flex;gap:1rem;margin-bottom:2.5rem;flex-wrap:wrap;}
+.a-stat{
+  flex:1;min-width:130px;background:var(--warm);border-radius:1rem;
+  padding:1.2rem 1.4rem;border:1.5px solid rgba(201,169,110,.18);
+  display:flex;align-items:center;gap:.9rem;
+}
+.a-stat-icon{font-size:1.7rem;}
+.a-stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;line-height:1;}
+.a-stat-lbl{font-size:.7rem;color:var(--smoke);letter-spacing:.07em;}
+
+.a-sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem;}
+.a-sec-title{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;}
+.a-sec-title em{color:var(--gold);font-style:italic;}
+
+.btn{
+  padding:.6rem 1.3rem;border-radius:2rem;border:none;
+  font-family:'Cairo',sans-serif;font-size:.8rem;cursor:pointer;
+  transition:all .25s;letter-spacing:.06em;display:inline-flex;align-items:center;gap:.35rem;
+}
+.btn-g{background:var(--gold);color:var(--brown);font-weight:600;}
+.btn-g:hover{background:var(--amber);color:white;transform:translateY(-1px);}
+.btn-d{background:var(--brown);color:var(--cream);}
+.btn-d:hover{background:var(--char);}
+.btn-r{background:transparent;color:var(--red);border:1.5px solid var(--red);}
+.btn-r:hover{background:var(--red);color:white;}
+.btn-ol{background:transparent;border:1.5px solid var(--gold);color:var(--amber);}
+.btn-ol:hover{background:var(--gold);color:var(--brown);}
+
+.tbl-wrap{background:var(--warm);border-radius:1rem;overflow:hidden;
+  border:1.5px solid rgba(201,169,110,.15);margin-bottom:2rem;}
+table{width:100%;border-collapse:collapse;}
+thead{background:var(--brown);color:var(--cream);}
+th{padding:.9rem 1.1rem;font-size:.74rem;letter-spacing:.1em;font-weight:400;text-align:right;}
+td{padding:.95rem 1.1rem;border-bottom:1px solid rgba(201,169,110,.1);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(201,169,110,.04);}
+.td-emoji{font-size:1.5rem;}
+.td-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;}
+.td-scent{font-size:.72rem;color:var(--smoke);}
+.td-price{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--amber);}
+.td-badge span{background:var(--gold);color:var(--brown);
+  font-size:.62rem;padding:.2rem .55rem;border-radius:2rem;}
+.td-acts{display:flex;gap:.5rem;}
+
+/* ADMIN MODAL */
+.amodal-wrap{
+  display:none;position:fixed;inset:0;
+  background:rgba(44,26,14,.65);backdrop-filter:blur(6px);
+  z-index:100;align-items:center;justify-content:center;
+}
+.amodal-wrap.on{display:flex;}
+.amodal{
+  background:var(--warm);border-radius:1.2rem;
+  padding:2.5rem;width:94%;max-width:530px;
+  max-height:90vh;overflow-y:auto;position:relative;
+  animation:slideUp .35s ease;
+}
+.amodal-x{
+  position:absolute;top:1rem;left:1rem;
+  background:none;border:none;font-size:1.3rem;
+  cursor:pointer;color:var(--smoke);
+}
+.amodal-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin-bottom:1.4rem;}
+.amodal-title em{color:var(--gold);font-style:italic;}
+
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.fgrid .full{grid-column:1/-1;}
+.afg{display:flex;flex-direction:column;gap:.32rem;}
+.afg label{font-size:.75rem;color:var(--smoke);letter-spacing:.06em;}
+.afg input,.afg textarea,.afg select{
+  padding:.68rem .95rem;border:1.5px solid rgba(201,169,110,.3);
+  border-radius:.6rem;font-family:'Cairo',sans-serif;font-size:.88rem;
+  background:var(--cream);color:var(--brown);outline:none;
+  transition:border-color .3s;resize:none;
+}
+.afg input:focus,.afg textarea:focus,.afg select:focus{border-color:var(--gold);}
+
+.emoji-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.25rem;}
+.emo-btn{
+  width:34px;height:34px;border-radius:.45rem;
+  border:1.5px solid rgba(201,169,110,.25);background:var(--cream);
+  cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.emo-btn.sel{border-color:var(--gold);background:rgba(201,169,110,.2);}
+
+.color-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.25rem;}
+.col-dot{
+  width:26px;height:26px;border-radius:50%;cursor:pointer;
+  border:2.5px solid transparent;transition:border-color .2s;
+}
+.col-dot.sel{border-color:var(--gold);}
+
+.img-upload-area{
+  border:2px dashed rgba(201,169,110,.4);border-radius:.8rem;
+  padding:1.5rem;text-align:center;cursor:pointer;
+  transition:border-color .3s;background:var(--cream);margin-top:.25rem;
+}
+.img-upload-area:hover{border-color:var(--gold);}
+.img-upload-area input{display:none;}
+.img-preview{
+  width:100%;max-height:140px;object-fit:cover;
+  border-radius:.5rem;margin-top:.8rem;display:none;
+}
+
+.form-acts{display:flex;gap:.8rem;margin-top:1.5rem;justify-content:flex-end;}
+
+/* waapp info box */
+.wa-box{
+  background:var(--brown);color:var(--cream);
+  border-radius:1rem;padding:1.5rem 1.8rem;margin-bottom:2rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+.wa-box h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:.2rem;}
+.wa-box p{font-size:.78rem;color:rgba(245,240,232,.55);}
+.wa-input{
+  padding:.6rem 1rem;border-radius:2rem;border:1px solid var(--gold);
+  background:transparent;color:var(--gold);font-family:'Cairo',sans-serif;
+  font-size:.82rem;width:220px;outline:none;text-align:center;
+  letter-spacing:.05em;
+}
+.wa-input::placeholder{color:rgba(201,169,110,.5);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:680px){
+  nav{padding:1rem 1.2rem;}
+  #products,#instagram{padding:4rem 1.2rem;}
+  .fgrid{grid-template-columns:1fr;}
+  .fgrid .full{grid-column:1;}
+  .admin-wrap{padding:1.5rem 1rem;}
+}
+
+/* ── DARK MODE ── */
+body.dark{
+  --cream:#1a1410;--warm:#120e0a;--brown:#f5f0e8;--gold:#c9a96e;
+  --gold2:#8b6a35;--amber:#e8c07a;--smoke:#7a7068;--char:#e0d8cc;
+  --red:#c94444;--green:#4a9b4a;
+}
+body.dark nav{background:rgba(18,14,10,.93);border-bottom:1px solid rgba(201,169,110,.15);}
+body.dark .prod-card{background:#1e1510;}
+body.dark .modal{background:#1e1510;}
+body.dark .insta-card{background:#1a1410;}
+body.dark .hero{background:radial-gradient(ellipse 80% 60% at 50% 30%,#2a1f12,#120e0a);}
+body.dark .fg input,body.dark .fg textarea{background:#1e1510;color:var(--cream);}
+body.dark #cart-drawer{background:#1a1410;}
+body.dark .cart-item{background:#221810;border-color:rgba(201,169,110,.15);}
+
+/* ── DARK MODE TOGGLE BTN ── */
+.btn-dark-toggle{
+  width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,169,110,.4);
+  background:transparent;cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;flex-shrink:0;
+}
+.btn-dark-toggle:hover{background:rgba(201,169,110,.15);}
+
+/* ── CART ICON BTN ── */
+.cart-btn{
+  position:relative;width:40px;height:40px;border-radius:50%;
+  border:1.5px solid var(--gold);background:transparent;
+  cursor:pointer;font-size:1.1rem;display:flex;align-items:center;
+  justify-content:center;transition:all .3s;flex-shrink:0;
+}
+.cart-btn:hover{background:var(--gold);color:white;}
+.cart-count{
+  position:absolute;top:-4px;right:-4px;
+  background:var(--gold);color:var(--warm);
+  font-size:.58rem;width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:600;
+  opacity:0;transition:opacity .3s,transform .3s;transform:scale(0);
+}
+.cart-count.visible{opacity:1;transform:scale(1);}
+
+/* ── CART DRAWER ── */
+#cart-drawer{
+  position:fixed;top:0;right:-420px;width:min(420px,100vw);height:100vh;
+  background:var(--warm);z-index:250;transition:right .4s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+  box-shadow:-8px 0 40px rgba(44,26,14,.18);
+}
+#cart-drawer.open{right:0;}
+.cart-header{
+  padding:1.5rem;border-bottom:1px solid rgba(201,169,110,.2);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cart-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;}
+.cart-title em{color:var(--gold);font-style:italic;}
+.cart-close{background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--smoke);}
+.cart-close:hover{color:var(--brown);}
+.cart-body{flex:1;overflow-y:auto;padding:1.2rem;}
+.cart-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;color:var(--smoke);text-align:center;gap:.8rem;
+}
+.cart-empty .ce-icon{font-size:3rem;}
+.cart-empty p{font-size:.88rem;line-height:1.8;}
+.cart-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem;border-radius:.8rem;border:1.5px solid rgba(201,169,110,.15);
+  background:var(--cream);margin-bottom:.8rem;
+}
+.ci-emoji{font-size:1.8rem;width:44px;text-align:center;flex-shrink:0;}
+.ci-img{width:44px;height:44px;border-radius:.5rem;object-fit:cover;flex-shrink:0;}
+.ci-info{flex:1;}
+.ci-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;}
+.ci-price{font-size:.78rem;color:var(--gold);}
+.ci-qty{
+  display:flex;align-items:center;gap:.5rem;margin-top:.4rem;
+}
+.ci-qty button{
+  width:24px;height:24px;border-radius:50%;border:1px solid rgba(201,169,110,.4);
+  background:transparent;cursor:pointer;font-size:.9rem;line-height:1;
+  color:var(--brown);transition:all .2s;
+}
+.ci-qty button:hover{background:var(--gold);color:white;border-color:var(--gold);}
+.ci-qty span{font-size:.88rem;min-width:20px;text-align:center;}
+.ci-del{background:none;border:none;cursor:pointer;color:var(--smoke);font-size:1rem;transition:color .2s;}
+.ci-del:hover{color:var(--red);}
+.cart-footer{
+  padding:1.2rem 1.5rem;border-top:1px solid rgba(201,169,110,.2);
+}
+.cart-total{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:1rem;
+}
+.ct-lbl{font-size:.85rem;color:var(--smoke);}
+.ct-val{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--amber);}
+.btn-checkout{
+  width:100%;padding:1rem;background:var(--brown);color:var(--cream);
+  border:none;border-radius:2rem;font-family:'Cairo',sans-serif;
+  font-size:.9rem;cursor:pointer;transition:background .3s;letter-spacing:.08em;
+}
+.btn-checkout:hover{background:var(--gold);}
+.btn-add-cart{
+  padding:.55rem 1rem;background:transparent;color:var(--gold);
+  border:1.5px solid var(--gold);border-radius:2rem;font-family:'Cairo',sans-serif;
+  font-size:.75rem;cursor:pointer;transition:all .3s;
+}
+.btn-add-cart:hover{background:var(--gold);color:white;}
+.cart-overlay-bg{
+  display:none;position:fixed;inset:0;background:rgba(44,26,14,.4);
+  z-index:240;backdrop-filter:blur(3px);
+}
+.cart-overlay-bg.on{display:block;}
+
+/* ── ADMIN LOGIN MODAL ── */
+#adminLoginOverlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(44,26,14,.75);backdrop-filter:blur(8px);
+  z-index:500;align-items:center;justify-content:center;
+}
+#adminLoginOverlay.on{display:flex;}
+.login-box{
+  background:var(--warm);border-radius:1.4rem;
+  padding:2.5rem;width:92%;max-width:360px;
+  text-align:center;animation:slideUp .35s ease;
+  position:relative;
+}
+.login-logo{font-size:2rem;margin-bottom:.5rem;}
+.login-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.6rem;
+  font-weight:600;margin-bottom:.3rem;
+}
+.login-title em{color:var(--gold);font-style:italic;}
+.login-sub{font-size:.78rem;color:var(--smoke);margin-bottom:1.5rem;}
+.login-input{
+  width:100%;padding:.8rem 1rem;border:1.5px solid rgba(201,169,110,.3);
+  border-radius:.7rem;font-family:'Cairo',sans-serif;font-size:1rem;
+  background:var(--cream);color:var(--brown);outline:none;
+  text-align:center;letter-spacing:.15em;transition:border-color .3s;
+  margin-bottom:.8rem;
+}
+.login-input:focus{border-color:var(--gold);}
+.login-btn{
+  width:100%;padding:.9rem;background:var(--brown);color:var(--cream);
+  border:none;border-radius:2rem;font-family:'Cairo',sans-serif;
+  font-size:.9rem;cursor:pointer;transition:background .3s;letter-spacing:.1em;
+}
+.login-btn:hover{background:var(--gold);}
+.login-err{
+  font-size:.78rem;color:#c94444;margin-top:.5rem;
+  display:none;
+}
+.login-close{
+  position:absolute;top:1rem;left:1rem;
+  background:none;border:none;font-size:1.2rem;
+  cursor:pointer;color:var(--smoke);
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ STORE PAGE ══════════ -->
+<div id="storePage">
+
+
+<!-- CART DRAWER -->
+<div class="cart-overlay-bg" id="cartBg" onclick="closeCart()"></div>
+<div id="cart-drawer">
+  <div class="cart-header">
+    <div class="cart-title">سلتي <em>🛒</em></div>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span class="ct-lbl">الإجمالي</span>
+      <span class="ct-val" id="cartTotal">0 ج.م</span>
+    </div>
+    <button class="btn-checkout" onclick="checkoutCart()">اطلب الكل على واتساب 💛</button>
+  </div>
+</div>
+
+<nav>
+  <a href="#" class="nav-logo" id="secretLogo" onclick="secretClick()"><img src="data:image/jpeg;base64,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" alt="Velora Candle" style="height:52px;width:52px;object-fit:cover;border-radius:50%;border:1.5px solid rgba(201,169,110,0.4);"/></a>
+  <div class="nav-right">
+    <a href="https://www.instagram.com/velora._candle?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="nav-insta">📸 velora._candle</a>
+    <button class="btn-dark-toggle" id="darkToggle" onclick="toggleDark()" title="Dark Mode">🌙</button>
+    <button class="cart-btn" onclick="openCart()">
+      🛒<span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="btn-admin-toggle" onclick="toggleAdmin()">⚙ لوحة التحكم</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <img src="data:image/jpeg;base64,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" alt="Velora Candle" style="width:100px;height:100px;object-fit:cover;border-radius:50%;border:2px solid rgba(201,169,110,0.5);margin-bottom:1.5rem;box-shadow:0 8px 30px rgba(44,26,14,0.15);"/>
+  <p class="hero-eye">HANDCRAFTED LUXURY CANDLES</p>
+  <h1 class="hero-h1">اضيء <em>لحظتك</em><br/>بعطر لا يُنسى</h1>
+  <p class="hero-sub">شموع مصنوعة بعناية، تحمل روائح تأخذك إلى أماكن لم تعرفها من قبل</p>
+  <a href="#products" class="btn-cta">اكتشف الكولكشن</a>
+</section>
+
+<section id="products">
+  <h2 class="sec-title">مجموعة <em>Velora</em></h2>
+  <div class="divider"></div>
+  <p class="sec-sub">كل شمعة قصة مختلفة</p>
+  <div class="prod-grid" id="prodGrid"></div>
+</section>
+
+<section id="instagram">
+  <div class="insta-card">
+    <div class="insta-icon-big">📸</div>
+    <h3 class="insta-handle">@velora._candle</h3>
+    <p class="insta-p">تابعنا على إنستاغرام لأحدث الكولكشنات والعروض الحصرية</p>
+    <a href="https://www.instagram.com/velora._candle?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-insta">تواصل معنا على إنستا</a>
+  </div>
+</section>
+
+<footer>صُنع بـ🕯 بواسطة <em>Velora Candle</em> — جميع الحقوق محفوظة ٢٠٢٥</footer>
+
+
+<!-- ADMIN LOGIN -->
+<div id="adminLoginOverlay">
+  <div class="login-box">
+    <button class="login-close" onclick="closeAdminLogin()">✕</button>
+    <div class="login-logo">🔐</div>
+    <h2 class="login-title">دخول <em>الأدمن</em></h2>
+    <p class="login-sub">أدخل الباسوورد للدخول للوحة التحكم</p>
+    <input class="login-input" type="password" id="adminPassInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkAdminPass()"/>
+    <button class="login-btn" onclick="checkAdminPass()">دخول 🕯</button>
+    <p class="login-err" id="loginErr">❌ الباسوورد غلط، حاول تاني</p>
+  </div>
+</div>
+
+</div><!-- /storePage -->
+
+<!-- ORDER MODAL -->
+<div class="overlay" id="orderOverlay">
+  <div class="modal">
+    <button class="modal-x" onclick="closeOrder()">✕</button>
+    <h3 class="modal-title">اطلب الآن 🕯</h3>
+    <p class="modal-prod" id="orderProdLabel"></p>
+    <div class="fg"><label>اسمك</label><input id="oName" placeholder="اكتب اسمك"/></div>
+    <div class="fg"><label>رقم واتساب</label><input id="oPhone" type="tel" placeholder="+20 / +966..."/></div>
+    <div class="fg"><label>ملاحظات (اختياري)</label><textarea id="oNotes" rows="3" placeholder="أي تفاصيل..."></textarea></div>
+    <button class="btn-submit" onclick="submitOrder()">أرسل الطلب على واتساب 💛</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">🕯 <span id="toastMsg"></span></div>
+
+
+<!-- ══════════ ADMIN PAGE ══════════ -->
+<div id="adminPage">
+
+<div class="admin-header">
+  <div class="admin-logo" style="display:flex;align-items:center;gap:.7rem;"><img src="data:image/jpeg;base64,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" alt="Velora" style="height:40px;width:40px;object-fit:cover;border-radius:50%;border:1.5px solid rgba(201,169,110,0.4);"/> <em style="color:var(--gold);font-style:italic;">Admin</em></div>
+  <div style="display:flex;align-items:center;gap:.8rem;">
+    <span class="admin-badge-lbl">لوحة التحكم</span>
+    <button class="btn btn-ol" onclick="toggleAdmin()">← الموقع</button>
+    <button class="btn btn-r" onclick="adminLogout()">🔒 خروج</button>
+  </div>
+</div>
+
+<div class="admin-wrap">
+
+  <!-- STATS -->
+  <div class="a-stats" id="aStats"></div>
+
+  <!-- WHATSAPP SETTING -->
+  <div class="wa-box">
+    <div>
+      <h3>📱 رقم واتساب الطلبات</h3>
+      <p>الطلبات هتوصللك على الرقم ده مباشرة</p>
+    </div>
+    <input class="wa-input" id="waNumber" placeholder="201014182003" 
+      value="" oninput="saveWA()"/>
+  </div>
+
+  <!-- TABLE -->
+  <div class="a-sec-hd">
+    <h2 class="a-sec-title">المنتجات <em>الحالية</em></h2>
+    <button class="btn btn-g" onclick="openAdd()">＋ منتج جديد</button>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th></th><th>الاسم</th><th>الريحة</th><th>السعر</th><th>الوسم</th><th>إجراءات</th>
+      </tr></thead>
+      <tbody id="aTbody"></tbody>
+    </table>
+  </div>
+
+</div>
+</div><!-- /adminPage -->
+
+<!-- ADMIN MODAL -->
+<div class="amodal-wrap" id="aModalWrap">
+  <div class="amodal">
+    <button class="amodal-x" onclick="closeAModal()">✕</button>
+    <h2 class="amodal-title" id="aModalTitle">إضافة <em>منتج</em></h2>
+
+    <div class="fgrid">
+      <div class="afg">
+        <label>اسم المنتج (إنجليزي)</label>
+        <input id="fName" placeholder="Velora Noir"/>
+      </div>
+      <div class="afg">
+        <label>الريحة (إنجليزي)</label>
+        <input id="fScent" placeholder="Vanilla & Oud"/>
+      </div>
+      <div class="afg">
+        <label>السعر</label>
+        <input id="fPrice" type="number" placeholder="180"/>
+      </div>
+      <div class="afg">
+        <label>العملة</label>
+        <select id="fCurr">
+          <option value="ج.م">ج.م — جنيه مصري</option>
+          <option value="ر.س">ر.س — ريال سعودي</option>
+          <option value="د.إ">د.إ — درهم إماراتي</option>
+          <option value="$">$ — دولار</option>
+        </select>
+      </div>
+      <div class="afg full">
+        <label>وصف المنتج (عربي)</label>
+        <textarea id="fDesc" rows="3" placeholder="وصف قصير للشمعة..."></textarea>
+      </div>
+      <div class="afg">
+        <label>وسم (اختياري)</label>
+        <input id="fBadge" placeholder="جديد / الأكثر مبيعاً"/>
+      </div>
+      <div class="afg">
+        <label>إيموجي</label>
+        <div class="emoji-row" id="emojiRow"></div>
+      </div>
+      <div class="afg full">
+        <label>لون الخلفية (لما مفيش صورة)</label>
+        <div class="color-row" id="colorRow"></div>
+      </div>
+      <div class="afg full">
+        <label>صورة المنتج (اختياري)</label>
+        <div class="img-upload-area" onclick="document.getElementById('fImg').click()">
+          <input type="file" id="fImg" accept="image/*" onchange="previewImg(this)"/>
+          <p style="font-size:.82rem;color:var(--smoke)">اضغط هنا لرفع صورة 📷</p>
+          <img id="imgPreview" class="img-preview"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-acts">
+      <button class="btn btn-ol" onclick="closeAModal()">إلغاء</button>
+      <button class="btn btn-g" onclick="saveProduct()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════
+   DATA
+═══════════════════════════════════ */
+const EMOJIS = ['🕯','🌹','🌊','🌿','🪻','✨','🌸','🍂','☕','🌙','🌺','💛','🫧','🌾','🪷','🔥'];
+const COLORS = ['#2c1a0e','#8b1a3a','#1a4a5a','#3a5c3a','#4a3a5c','#5c4a1a','#1a3a5c','#5c1a1a','#3a4a5c','#5c3a1a','#1a5c3a','#8b5a2b'];
+
+let products = JSON.parse(localStorage.getItem('velora_prods') || 'null');
+if(!products){
+  products = [
+    {id:1,name:'Velora Noir',scent:'Vanilla & Oud',desc:'مزيج دافئ من الفانيلا والعود يملأ المكان بأجواء فاخرة وهادئة',price:180,curr:'ج.م',badge:'الأكثر مبيعاً',emoji:'🖤',bg:'#2c1a0e',img:''},
+    {id:2,name:'Rose Saffron',scent:'Rose & Saffron',desc:'رائحة الورد الدمشقي مع لمسة زعفران شرقية أصيلة تبقى في الذاكرة',price:210,curr:'ج.م',badge:'جديد',emoji:'🌹',bg:'#8b1a3a',img:''},
+    {id:3,name:'Coastal Haze',scent:'Sea Breeze & Jasmine',desc:'نسمة بحرية خفيفة مع ياسمين تمنح غرفتك شعور الإجازة كل يوم',price:165,curr:'ج.م',badge:'',emoji:'🌊',bg:'#1a4a5a',img:''},
+    {id:4,name:'Cedar Dusk',scent:'Cedarwood & Amber',desc:'خشب الأرز مع العنبر لأجواء تأملية تجعلك تنسى ضغوط اليوم',price:195,curr:'ج.م',badge:'محدود',emoji:'🌿',bg:'#3a5c3a',img:''},
+    {id:5,name:'Velora Blush',scent:'Lavender & Musk',desc:'لافندر ناعم مع مسك أبيض لغرف النوم وأوقات الاسترخاء الكاملة',price:155,curr:'ج.م',badge:'',emoji:'🪻',bg:'#4a3a5c',img:''},
+    {id:6,name:'Golden Hour',scent:'Sandalwood & Vanilla',desc:'الصندل الكريمي مع الفانيلا الذهبية لأمسيات مليئة بالدفء',price:220,curr:'ج.م',badge:'مميز',emoji:'✨',bg:'#5c4a1a',img:''},
+  ];
+  save();
+}
+
+let waNumber = localStorage.getItem('velora_wa') || '201014182003';
+let editId = null;
+let selEmoji = '🕯';
+let selColor = '#2c1a0e';
+let imgData = '';
+
+function save(){ localStorage.setItem('velora_prods', JSON.stringify(products)); }
+function saveWA(){ localStorage.setItem('velora_wa', document.getElementById('waNumber').value); }
+
+/* ═══════════════════════════════════
+   TOGGLE ADMIN / STORE
+═══════════════════════════════════ */
+function toggleAdmin(){
+  document.body.classList.toggle('admin-mode');
+  if(document.body.classList.contains('admin-mode')){
+    renderAdmin();
+    document.getElementById('waNumber').value = localStorage.getItem('velora_wa')||'';
+  } else {
+    
+/* ═══════════════════════════════════
+   SECRET ADMIN LOGIN
+═══════════════════════════════════ */
+let secretClicks = 0;
+let secretTimer = null;
+const ADMIN_PASS = 'weam21127';
+
+function secretClick(){
+  secretClicks++;
+  clearTimeout(secretTimer);
+  secretTimer = setTimeout(()=>{ secretClicks=0; }, 2000);
+  if(secretClicks >= 5){
+    secretClicks = 0;
+    openAdminLogin();
+  }
+}
+
+function openAdminLogin(){
+  document.getElementById('adminPassInput').value='';
+  document.getElementById('loginErr').style.display='none';
+  document.getElementById('adminLoginOverlay').classList.add('on');
+  setTimeout(()=>document.getElementById('adminPassInput').focus(),300);
+}
+
+function closeAdminLogin(){
+  document.getElementById('adminLoginOverlay').classList.remove('on');
+}
+
+function checkAdminPass(){
+  const val = document.getElementById('adminPassInput').value;
+  if(val === ADMIN_PASS){
+    closeAdminLogin();
+    toggleAdmin();
+  } else {
+    document.getElementById('loginErr').style.display='block';
+    document.getElementById('adminPassInput').value='';
+    document.getElementById('adminPassInput').focus();
+  }
+}
+
+// Hide admin toggle button from regular users
+document.addEventListener('DOMContentLoaded', ()=>{
+  const adminBtn = document.querySelector('.btn-admin-toggle');
+  if(adminBtn) adminBtn.style.display='none';
+});
+
+
+/* ═══════════════════════════════════
+   ADMIN SESSION LOCK
+═══════════════════════════════════ */
+let adminUnlocked = false;
+
+// Override toggleAdmin to require password
+const _originalToggleAdmin = toggleAdmin;
+window.toggleAdmin = function(){
+  if(!adminUnlocked){
+    openAdminLogin();
+    return;
+  }
+  _originalToggleAdmin();
+};
+
+// Override checkAdminPass to set session
+const _originalCheckAdminPass = checkAdminPass;
+window.checkAdminPass = function(){
+  const val = document.getElementById('adminPassInput').value;
+  if(val === ADMIN_PASS){
+    adminUnlocked = true;
+    closeAdminLogin();
+    // Show the admin toggle button only after login
+    const adminBtn = document.querySelector('.btn-admin-toggle');
+    if(adminBtn) adminBtn.style.display='flex';
+    toggleAdmin();
+  } else {
+    document.getElementById('loginErr').style.display='block';
+    document.getElementById('adminPassInput').value='';
+    document.getElementById('adminPassInput').focus();
+  }
+};
+
+// Lock admin panel if user tries to access it directly
+const _originalRenderAdmin = renderAdmin;
+window.renderAdmin = function(){
+  if(!adminUnlocked){
+    document.body.classList.remove('admin-mode');
+    openAdminLogin();
+    return;
+  }
+  _originalRenderAdmin();
+};
+
+// Add logout button to admin
+function adminLogout(){
+  adminUnlocked = false;
+  document.body.classList.remove('admin-mode');
+  const adminBtn = document.querySelector('.btn-admin-toggle');
+  if(adminBtn) adminBtn.style.display='none';
+  toast('👋 تم تسجيل الخروج');
+}
+
+
+/* ── EXTRA SECURITY: auto logout on tab switch or back button ── */
+window.addEventListener('popstate', function(){
+  if(document.body.classList.contains('admin-mode')){
+    adminLogout();
+  }
+});
+// Disable right click inspect in admin mode
+document.addEventListener('contextmenu', function(e){
+  if(document.body.classList.contains('admin-mode')) e.preventDefault();
+});
+
+renderStore();
+  }
+}
+
+/* ═══════════════════════════════════
+   STORE RENDER
+═══════════════════════════════════ */
+function renderStore(){
+  const g = document.getElementById('prodGrid');
+  g.innerHTML = '';
+  if(!products.length){
+    g.innerHTML = `<div class="empty-state"><div class="big">🕯</div><p>لا يوجد منتجات بعد.<br/>افتح لوحة التحكم وأضيف أول منتج!</p></div>`;
+    return;
+  }
+  products.forEach(p=>{
+    const c = document.createElement('div');
+    c.className='prod-card';
+    const imgContent = p.img
+      ? `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;"/>`
+      : `<div class="prod-img-placeholder" style="background:${p.bg}18">
+           <span style="font-size:4rem">${p.emoji}</span>
+           <span style="font-family:'Cormorant Garamond',serif;color:${p.bg};font-size:.9rem;letter-spacing:.15em;opacity:.7">${p.scent}</span>
+         </div>`;
+    c.innerHTML=`
+      <div class="prod-img" style="background:${p.img?'#eee':p.bg+'18'}">
+        ${imgContent}
+        ${p.badge?`<span class="prod-badge">${p.badge}</span>`:''}
+      </div>
+      <div class="prod-body">
+        <p class="prod-scent">${p.scent.toUpperCase()}</p>
+        <h3 class="prod-name">${p.name}</h3>
+        <p class="prod-desc">${p.desc}</p>
+      </div>
+      <div class="prod-foot">
+        <div class="prod-price">${p.price} <small>${p.curr}</small></div>
+        <div style="display:flex;gap:.5rem;align-items:center;">
+          <button class="btn-add-cart" onclick="addToCart(${p.id})">+ سلة</button>
+          <button class="btn-order" onclick="openOrder(${p.id})">اطلب الآن</button>
+        </div>
+      </div>`;
+    g.appendChild(c);
+  });
+  // animate
+  document.querySelectorAll('.prod-card').forEach((el,i)=>{
+    el.style.opacity='0';
+    el.style.transform='translateY(20px)';
+    setTimeout(()=>{
+      el.style.transition='opacity .5s,transform .5s';
+      el.style.opacity='1';el.style.transform='translateY(0)';
+    },i*80);
+  });
+}
+
+/* ═══════════════════════════════════
+   ORDER
+═══════════════════════════════════ */
+let orderProduct = null;
+function openOrder(id){
+  orderProduct = products.find(p=>p.id===id);
+  document.getElementById('orderProdLabel').textContent = `${orderProduct.emoji} ${orderProduct.name} — ${orderProduct.price} ${orderProduct.curr}`;
+  document.getElementById('oName').value='';
+  document.getElementById('oPhone').value='';
+  document.getElementById('oNotes').value='';
+  document.getElementById('orderOverlay').classList.add('on');
+}
+function closeOrder(){ document.getElementById('orderOverlay').classList.remove('on'); }
+function submitOrder(){
+  const name=document.getElementById('oName').value.trim();
+  const phone=document.getElementById('oPhone').value.trim();
+  const notes=document.getElementById('oNotes').value.trim();
+  if(!name||!phone){alert('من فضلك اكتب اسمك ورقمك 💛');return;}
+  const wa = localStorage.getItem('velora_wa')||'201014182003';
+  const msg = `🕯 *طلب جديد - Velora Candle*\n\n👤 الاسم: ${name}\n📞 واتساب: ${phone}\n🛍 المنتج: ${orderProduct.name} (${orderProduct.price} ${orderProduct.curr})\n📝 ملاحظات: ${notes||'لا يوجد'}\n\n_تم الطلب عبر موقع Velora_`;
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`,'_blank');
+  closeOrder();
+  toast('تم إرسال طلبك! هنواصل معاك قريباً ✨');
+}
+
+/* ═══════════════════════════════════
+   ADMIN RENDER
+═══════════════════════════════════ */
+function renderAdmin(){
+  // stats
+  const totalVal = products.reduce((s,p)=>s+p.price,0);
+  document.getElementById('aStats').innerHTML=`
+    <div class="a-stat"><span class="a-stat-icon">🕯</span><div><div class="a-stat-num">${products.length}</div><div class="a-stat-lbl">منتجات</div></div></div>
+    <div class="a-stat"><span class="a-stat-icon">💰</span><div><div class="a-stat-num">${totalVal}</div><div class="a-stat-lbl">إجمالي الأسعار</div></div></div>
+    <div class="a-stat"><span class="a-stat-icon">⭐</span><div><div class="a-stat-num">${products.filter(p=>p.badge).length}</div><div class="a-stat-lbl">منتجات مميزة</div></div></div>
+  `;
+  // table
+  const tb = document.getElementById('aTbody');
+  tb.innerHTML='';
+  if(!products.length){
+    tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:2.5rem;color:var(--smoke)">لا يوجد منتجات — أضيف أول منتج! 🕯</td></tr>';
+    return;
+  }
+  products.forEach(p=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td class="td-emoji">${p.emoji}</td>
+      <td><div class="td-name">${p.name}</div><div class="td-scent">${p.scent}</div></td>
+      <td class="td-scent">${p.scent}</td>
+      <td class="td-price">${p.price} ${p.curr}</td>
+      <td class="td-badge">${p.badge?`<span>${p.badge}</span>`:'-'}</td>
+      <td class="td-acts">
+        <button class="btn btn-d" onclick="openEdit(${p.id})">✏ تعديل</button>
+        <button class="btn btn-r" onclick="delProd(${p.id})">🗑</button>
+      </td>`;
+    tb.appendChild(tr);
+  });
+}
+
+/* ═══════════════════════════════════
+   EMOJI & COLOR PICKERS
+═══════════════════════════════════ */
+function buildPickers(){
+  // emoji
+  const er=document.getElementById('emojiRow');
+  er.innerHTML='';
+  EMOJIS.forEach(e=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='emo-btn'+(e===selEmoji?' sel':'');
+    b.textContent=e;
+    b.onclick=()=>{selEmoji=e;buildPickers();document.getElementById('fBadge');};
+    er.appendChild(b);
+  });
+  // color
+  const cr=document.getElementById('colorRow');
+  cr.innerHTML='';
+  COLORS.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='col-dot'+(c===selColor?' sel':'');
+    d.style.background=c;
+    d.onclick=()=>{selColor=c;buildPickers();};
+    cr.appendChild(d);
+  });
+}
+
+function previewImg(input){
+  const f=input.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    imgData=e.target.result;
+    const img=document.getElementById('imgPreview');
+    img.src=imgData;img.style.display='block';
+  };
+  r.readAsDataURL(f);
+}
+
+/* ═══════════════════════════════════
+   ADD / EDIT MODAL
+═══════════════════════════════════ */
+function openAdd(){
+  editId=null;imgData='';selEmoji='🕯';selColor='#2c1a0e';
+  document.getElementById('aModalTitle').innerHTML='إضافة <em>منتج</em>';
+  document.getElementById('fName').value='';
+  document.getElementById('fScent').value='';
+  document.getElementById('fPrice').value='';
+  document.getElementById('fCurr').value='ج.م';
+  document.getElementById('fDesc').value='';
+  document.getElementById('fBadge').value='';
+  document.getElementById('fImg').value='';
+  document.getElementById('imgPreview').style.display='none';
+  buildPickers();
+  document.getElementById('aModalWrap').classList.add('on');
+}
+function openEdit(id){
+  const p=products.find(x=>x.id===id);
+  editId=id;imgData=p.img||'';selEmoji=p.emoji;selColor=p.bg;
+  document.getElementById('aModalTitle').innerHTML='تعديل <em>منتج</em>';
+  document.getElementById('fName').value=p.name;
+  document.getElementById('fScent').value=p.scent;
+  document.getElementById('fPrice').value=p.price;
+  document.getElementById('fCurr').value=p.curr;
+  document.getElementById('fDesc').value=p.desc;
+  document.getElementById('fBadge').value=p.badge||'';
+  const img=document.getElementById('imgPreview');
+  if(p.img){img.src=p.img;img.style.display='block';}else{img.style.display='none';}
+  buildPickers();
+  document.getElementById('aModalWrap').classList.add('on');
+}
+function closeAModal(){ document.getElementById('aModalWrap').classList.remove('on'); }
+
+function saveProduct(){
+  const name=document.getElementById('fName').value.trim();
+  const scent=document.getElementById('fScent').value.trim();
+  const price=parseFloat(document.getElementById('fPrice').value);
+  const curr=document.getElementById('fCurr').value;
+  const desc=document.getElementById('fDesc').value.trim();
+  const badge=document.getElementById('fBadge').value.trim();
+  if(!name||!scent||!price||!desc){alert('من فضلك اكمل البيانات المطلوبة 💛');return;}
+  if(editId){
+    const idx=products.findIndex(p=>p.id===editId);
+    products[idx]={...products[idx],name,scent,price,curr,desc,badge,emoji:selEmoji,bg:selColor,img:imgData};
+  } else {
+    const newId=products.length?Math.max(...products.map(p=>p.id))+1:1;
+    products.push({id:newId,name,scent,price,curr,desc,badge,emoji:selEmoji,bg:selColor,img:imgData});
+  }
+  save();closeAModal();renderAdmin();
+  toast(editId?'✅ تم تعديل المنتج!':'✅ تم إضافة المنتج بنجاح!');
+}
+
+function delProd(id){
+  if(!confirm('تأكد حذف المنتج؟')) return;
+  products=products.filter(p=>p.id!==id);
+  save();renderAdmin();toast('🗑 تم الحذف');
+}
+
+/* ═══════════════════════════════════
+   TOAST
+═══════════════════════════════════ */
+function toast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+/* ═══════════════════════════════════
+   INIT
+═══════════════════════════════════ */
+
+/* ═══════════════════════════════════
+   SECRET ADMIN LOGIN
+═══════════════════════════════════ */
+let secretClicks = 0;
+let secretTimer = null;
+const ADMIN_PASS = 'weam21127';
+
+function secretClick(){
+  secretClicks++;
+  clearTimeout(secretTimer);
+  secretTimer = setTimeout(()=>{ secretClicks=0; }, 2000);
+  if(secretClicks >= 5){
+    secretClicks = 0;
+    openAdminLogin();
+  }
+}
+
+function openAdminLogin(){
+  document.getElementById('adminPassInput').value='';
+  document.getElementById('loginErr').style.display='none';
+  document.getElementById('adminLoginOverlay').classList.add('on');
+  setTimeout(()=>document.getElementById('adminPassInput').focus(),300);
+}
+
+function closeAdminLogin(){
+  document.getElementById('adminLoginOverlay').classList.remove('on');
+}
+
+function checkAdminPass(){
+  const val = document.getElementById('adminPassInput').value;
+  if(val === ADMIN_PASS){
+    closeAdminLogin();
+    toggleAdmin();
+  } else {
+    document.getElementById('loginErr').style.display='block';
+    document.getElementById('adminPassInput').value='';
+    document.getElementById('adminPassInput').focus();
+  }
+}
+
+// Hide admin toggle button from regular users
+document.addEventListener('DOMContentLoaded', ()=>{
+  const adminBtn = document.querySelector('.btn-admin-toggle');
+  if(adminBtn) adminBtn.style.display='none';
+});
+
+
+/* ═══════════════════════════════════
+   ADMIN SESSION LOCK
+═══════════════════════════════════ */
+let adminUnlocked = false;
+
+// Override toggleAdmin to require password
+const _originalToggleAdmin = toggleAdmin;
+window.toggleAdmin = function(){
+  if(!adminUnlocked){
+    openAdminLogin();
+    return;
+  }
+  _originalToggleAdmin();
+};
+
+// Override checkAdminPass to set session
+const _originalCheckAdminPass = checkAdminPass;
+window.checkAdminPass = function(){
+  const val = document.getElementById('adminPassInput').value;
+  if(val === ADMIN_PASS){
+    adminUnlocked = true;
+    closeAdminLogin();
+    // Show the admin toggle button only after login
+    const adminBtn = document.querySelector('.btn-admin-toggle');
+    if(adminBtn) adminBtn.style.display='flex';
+    toggleAdmin();
+  } else {
+    document.getElementById('loginErr').style.display='block';
+    document.getElementById('adminPassInput').value='';
+    document.getElementById('adminPassInput').focus();
+  }
+};
+
+// Lock admin panel if user tries to access it directly
+const _originalRenderAdmin = renderAdmin;
+window.renderAdmin = function(){
+  if(!adminUnlocked){
+    document.body.classList.remove('admin-mode');
+    openAdminLogin();
+    return;
+  }
+  _originalRenderAdmin();
+};
+
+// Add logout button to admin
+function adminLogout(){
+  adminUnlocked = false;
+  document.body.classList.remove('admin-mode');
+  const adminBtn = document.querySelector('.btn-admin-toggle');
+  if(adminBtn) adminBtn.style.display='none';
+  toast('👋 تم تسجيل الخروج');
+}
+
+
+/* ── EXTRA SECURITY: auto logout on tab switch or back button ── */
+window.addEventListener('popstate', function(){
+  if(document.body.classList.contains('admin-mode')){
+    adminLogout();
+  }
+});
+// Disable right click inspect in admin mode
+document.addEventListener('contextmenu', function(e){
+  if(document.body.classList.contains('admin-mode')) e.preventDefault();
+});
+
+renderStore();
+
+/* ═══════════════════════════════════
+   DARK MODE
+═══════════════════════════════════ */
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  const btn=document.getElementById('darkToggle');
+  btn.textContent=document.body.classList.contains('dark')?'☀️':'🌙';
+  localStorage.setItem('velora_dark',document.body.classList.contains('dark')?'1':'0');
+}
+if(localStorage.getItem('velora_dark')==='1'){
+  document.body.classList.add('dark');
+  document.getElementById('darkToggle').textContent='☀️';
+}
+
+/* ═══════════════════════════════════
+   CART
+═══════════════════════════════════ */
+let cart = JSON.parse(localStorage.getItem('velora_cart')||'[]');
+
+function saveCart(){ localStorage.setItem('velora_cart',JSON.stringify(cart)); }
+
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex){ ex.qty++; } else { cart.push({...p,qty:1}); }
+  saveCart(); updateCartUI();
+  toast('✅ اتضاف للسلة: '+p.name);
+  openCart();
+}
+
+function removeFromCart(id){
+  cart=cart.filter(x=>x.id!==id);
+  saveCart(); updateCartUI(); renderCartBody();
+}
+
+function changeQty(id,delta){
+  const item=cart.find(x=>x.id===id);
+  if(!item) return;
+  item.qty+=delta;
+  if(item.qty<=0){ removeFromCart(id); return; }
+  saveCart(); updateCartUI(); renderCartBody();
+}
+
+function updateCartUI(){
+  const total=cart.reduce((s,x)=>s+x.qty,0);
+  const cnt=document.getElementById('cartCount');
+  cnt.textContent=total;
+  cnt.classList.toggle('visible',total>0);
+}
+
+function renderCartBody(){
+  const body=document.getElementById('cartBody');
+  const footer=document.getElementById('cartFooter');
+  if(!cart.length){
+    body.innerHTML=`<div class="cart-empty"><div class="ce-icon">🕯</div><p>السلة فاضية دلوقتي<br/>أضف منتجات من الكولكشن</p></div>`;
+    footer.style.display='none';
+    return;
+  }
+  footer.style.display='block';
+  body.innerHTML='';
+  cart.forEach(item=>{
+    const div=document.createElement('div');
+    div.className='cart-item';
+    const imgContent=item.img
+      ?`<img src="${item.img}" class="ci-img" alt="${item.name}"/>`
+      :`<div class="ci-emoji">${item.emoji}</div>`;
+    div.innerHTML=`
+      ${imgContent}
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">${item.price} ${item.curr} للقطعة</div>
+        <div class="ci-qty">
+          <button onclick="changeQty(${item.id},-1)">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty(${item.id},+1)">+</button>
+        </div>
+      </div>
+      <button class="ci-del" onclick="removeFromCart(${item.id})">🗑</button>`;
+    body.appendChild(div);
+  });
+  const grandTotal=cart.reduce((s,x)=>s+(x.price*x.qty),0);
+  const curr=cart[0]?.curr||'ج.م';
+  document.getElementById('cartTotal').textContent=grandTotal+' '+curr;
+}
+
+function openCart(){
+  renderCartBody();
+  document.getElementById('cart-drawer').classList.add('open');
+  document.getElementById('cartBg').classList.add('on');
+}
+
+function closeCart(){
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.getElementById('cartBg').classList.remove('on');
+}
+
+function checkoutCart(){
+  if(!cart.length) return;
+  const wa=localStorage.getItem('velora_wa')||'201014182003';
+  const items=cart.map(x=>`• ${x.emoji} ${x.name} × ${x.qty} = ${x.price*x.qty} ${x.curr}`).join('\n');
+  const total=cart.reduce((s,x)=>s+(x.price*x.qty),0);
+  const curr=cart[0]?.curr||'ج.م';
+  const msg=`🕯 *طلب جديد - Velora Candle*\n\n🛒 *المنتجات:*\n${items}\n\n💰 *الإجمالي: ${total} ${curr}*\n\n_أرجو تأكيد الطلب والتواصل للشحن_ 🌹`;
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`,'_blank');
+  closeCart();
+  toast('تم إرسال طلبك! هنواصل معاك قريباً 🕯');
+}
+
+// init cart count on load
+updateCartUI();
+
+</script>
+</body>
+</html>
